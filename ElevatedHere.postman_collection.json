@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "f83e03cd-4ff5-449e-845d-6949c7092206",
+    "name": "ElevatedHere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50453716",
+    "_collection_link": "https://go.postman.co/collection/50453716-f83e03cd-4ff5-449e-845d-6949c7092206?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Providers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"API returns status code 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response is in JSON format\", function () {\r",
+              "    pm.response.to.be.json;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains provider records\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"items\");\r",
+              "    pm.expect(response.items).to.be.an(\"array\");\r",
+              "    pm.expect(response.items.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains pagination information\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response).to.have.property(\"meta\");\r",
+              "    pm.expect(response.meta).to.have.property(\"page\");\r",
+              "    pm.expect(response.meta).to.have.property(\"limit\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-staging.elevatedhere.com/api/v1/public/providers?specialty=wellness&page=1&limit=6\n",
+          "protocol": "https",
+          "host": [
+            "api-staging",
+            "elevatedhere",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "public",
+            "providers"
+          ],
+          "query": [
+            {
+              "key": "specialty",
+              "value": "wellness"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "6\n"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get Wellness",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Wellness API returns status 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response contains provider information\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.items).to.be.an(\"array\");\r",
+              "    pm.expect(response.items.length).to.be.above(0);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Provider has a name\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    pm.expect(response.items[0].fullName).to.be.a(\"string\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Provider has specialty information\", function () {\r",
+              "    const response = pm.response.json();\r",
+              "\r",
+              "    const provider = response.items[0];\r",
+              "\r",
+              "    pm.expect(provider).to.have.property(\"specialties\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://api-staging.elevatedhere.com/api/v1/public/providers?specialty=Wellness&page=1&limit=6",
+          "protocol": "https",
+          "host": [
+            "api-staging",
+            "elevatedhere",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "public",
+            "providers"
+          ],
+          "query": [
+            {
+              "key": "specialty",
+              "value": "Wellness"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "6"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
